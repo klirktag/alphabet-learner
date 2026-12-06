@@ -4,8 +4,9 @@ Packages the alphabet-learner web app as a native desktop app for Linux.
 
 The wrapper is a small GTK4 + WebKitGTK 6 program ([src/main.c](src/main.c))
 that runs on the `org.gnome.Platform` runtime, so the bundle stays small
-(~2 MB). The web assets are served through a custom `abc://` scheme so
-`localStorage` (selected audio source, "Visa ord" toggle) persists.
+(~2 MB). The page is loaded from `file://` so WebKitGTK's media player can
+play the bundled `<audio>` files; `localStorage` (selected audio source,
+"Visa ord" toggle) still persists for the file origin.
 
 ## Build
 
