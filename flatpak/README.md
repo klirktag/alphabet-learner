@@ -25,6 +25,12 @@ Install it on another machine with:
 flatpak install abc-app.flatpak
 ```
 
+## CI / releases
+
+[.github/workflows/flatpak.yml](../.github/workflows/flatpak.yml) builds the
+bundle on every push to `master` and publishes it as a GitHub Release
+(`v1.0.<run-number>`). Manual runs via `workflow_dispatch` publish too.
+
 ## Files
 
 - `se.ekirprivat.abcapp.json` — the Flatpak manifest.
