@@ -1,0 +1,43 @@
+{
+  "app-id": "se.ekirprivat.abcapp",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "50",
+  "sdk": "org.gnome.Sdk",
+  "command": "abc-app",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--socket=pulseaudio",
+    "--device=dri"
+  ],
+  "modules": [
+    {
+      "name": "abc-app",
+      "buildsystem": "simple",
+      "build-commands": [
+        "gcc -O2 -Wall -o abc-app main.c $(pkg-config --cflags --libs gtk4 webkitgtk-6.0)",
+        "install -Dm755 abc-app /app/bin/abc-app",
+        "install -d /app/share/abc-app/sound /app/share/abc-app/vendor",
+        "install -m644 index.html style.css script.js /app/share/abc-app/",
+        "cp jquery-*.js /app/share/abc-app/vendor/",
+        "cp -r */ /app/share/abc-app/sound/",
+        "find /app/share/abc-app/sound -type d -name originals -exec rm -rf {} +",
+        "install -Dm644 se.ekirprivat.abcapp.desktop /app/share/applications/se.ekirprivat.abcapp.desktop",
+        "install -Dm644 se.ekirprivat.abcapp.metainfo.xml /app/share/metainfo/se.ekirprivat.abcapp.metainfo.xml",
+        "install -Dm644 se.ekirprivat.abcapp.png /app/share/icons/hicolor/512x512/apps/se.ekirprivat.abcapp.png"
+      ],
+      "sources": [
+        { "type": "file", "path": "src/main.c" },
+        { "type": "file", "path": "../index.html" },
+        { "type": "file", "path": "../style.css" },
+        { "type": "file", "path": "../script.js" },
+        { "type": "dir", "path": "../vendor" },
+        { "type": "dir", "path": "../sound" },
+        { "type": "file", "path": "se.ekirprivat.abcapp.desktop" },
+        { "type": "file", "path": "se.ekirprivat.abcapp.metainfo.xml" },
+        { "type": "file", "path": "se.ekirprivat.abcapp.png" }
+      ]
+    }
+  ]
+}

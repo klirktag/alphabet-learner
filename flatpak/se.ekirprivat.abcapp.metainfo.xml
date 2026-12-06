@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>se.ekirprivat.abcapp</id>
+  <name>ABC App</name>
+  <summary>Alphabet keyboard for kids</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <description>
+    <p>
+      A full-screen alphabet keyboard for young children. The keys are
+      arranged alphabetically and tapping one plays a recording of the
+      letter's name. When "Visa ord" is enabled a matching word and picture
+      are shown after each letter.
+    </p>
+  </description>
+  <launchable type="desktop-id">se.ekirprivat.abcapp.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-06"/>
+  </releases>
+</component>

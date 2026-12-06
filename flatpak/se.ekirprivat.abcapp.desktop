@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=ABC App
+Exec=abc-app
+Terminal=false
+Type=Application
+Icon=se.ekirprivat.abcapp
+StartupWMClass=se.ekirprivat.abcapp
+Comment=Alphabet keyboard for kids
+Categories=Education;
